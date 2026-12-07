@@ -41,7 +41,7 @@ body {
 }
 
 .transformed {
-  background: lavender;
+  background: rgb(125, 31, 31);
   border-radius: 50%;
   transform: scale(1.2) rotate(10deg);
 }

@@ -1,27 +1,51 @@
+// movement variables
+let x = 0;
+let y = 0;
+let step = 50;
 // .click(...) runs this function when the Add button is clicked.
 $("#add-button").click(function () {
     // .val() reads the field; .trim() removes spaces at either end.
     let label = $("#item-label").val().trim();
-    let objectColor = $("object-color").val();
-    let objectShape = $("object-shape").val();
-    let objectLabel = $("object-label").val();
+    let objectColor = $("#object-color").val();
+    console.log(objectColor);
 
-    if (label == "") {
-        $("#message").text("Say creature name");
+    let labelLength=label.length;
+
+    console.log(labelLength);
+
+    if (  ( label == "" ) || ( labelLength>20 ) ) {
+        $("#message").text("Creature's name should be not empty or longer than 20 characters ");
     }
     else {
         // HTML inside $(...) creates a new element, not yet on the page.
         let item = $("<li></li>");
+        item.css("background-color", objectColor);
         // .text(...) sets its label literally, including < and >.
         item.text(label);
         // .append(...) adds it after the existing list items.
-     $("#items").css("background-color", objectColor)
         $("#items").append(item);
-        // CSS PROPERTIES YAYYYY
- 
-        // Clear the field and return focus for the next item.
+        // .css(property, value) changes this object's background color.
+        
+        
         $("#item-label").val("");
         $("#item-label").focus();
         $("#message").text("");
     }
 });
+
+// This area receives keypresses while focused. event.key checks for key presses.
+
+$("#items").keydown(function(event){
+    if (event.key == "ArrowRight"){
+  x = x + step;
+  console.log("R" + x)}
+  else if (event.key == "ArrowLeft")
+    {
+    x = x - step;
+    }
+})
+
+  
+
+//Arrow keys prevent default behavior.
+event.preventDefault();
